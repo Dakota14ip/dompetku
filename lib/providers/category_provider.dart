@@ -44,6 +44,8 @@ class CategoryProvider extends ChangeNotifier {
     notifyListeners();
     try {
       _categories = await _repository.getAllCategories();
+    } catch (e) {
+      debugPrint('Failed to load categories: $e');
     } finally {
       _isLoading = false;
       notifyListeners();

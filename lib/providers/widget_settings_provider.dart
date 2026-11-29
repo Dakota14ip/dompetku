@@ -39,6 +39,8 @@ class WidgetSettingsProvider extends ChangeNotifier {
       _happyImageBytes = images[0];
       _angryImageBytes = images[1];
       await HomeWidgetSync.updateSettings(_dailyLimit);
+    } catch (e) {
+      debugPrint('Failed to load widget settings: $e');
     } finally {
       _isLoading = false;
       notifyListeners();

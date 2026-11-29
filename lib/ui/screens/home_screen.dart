@@ -32,7 +32,16 @@ class _HomeScreenState extends State<HomeScreen> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         _checkInitialWidgetLaunch();
       });
-      _widgetClickSub = HomeWidget.widgetClicked.listen(_handleWidgetUri);
+      try {
+        _widgetClickSub = HomeWidget.widgetClicked.listen(
+          _handleWidgetUri,
+          onError: (Object e) {
+            debugPrint('HomeWidget stream error: $e');
+          },
+        );
+      } catch (e) {
+        debugPrint('Failed to attach HomeWidget listener: $e');
+      }
     }
   }
 

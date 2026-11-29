@@ -29,6 +29,8 @@ class TransactionProvider extends ChangeNotifier {
     notifyListeners();
     try {
       await _fetchData();
+    } catch (e) {
+      debugPrint('Failed to load transactions: $e');
     } finally {
       _isLoading = false;
       notifyListeners();
